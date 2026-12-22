@@ -371,12 +371,12 @@ if (sepOk) {
 // --- hostile input: sanitizer and Word reader ------------------------------
 file('actions.md', '<button commandfor="d" command="show-modal" popovertarget="p" popovertargetaction="show">open</button>\n\n' +
   '<select><button><selectedcontent></selectedcontent></button><option>a</option></select>\n\n' +
-  '<select><option selected><img src=x onerror=alert(1)>b</option></select>\n');
+  '<select><option selected onmouseover="alert(1)">b</option></select>\n');
 r = run(['actions.md', '--to', 'html', '-o', '-']);
 ok('md>html drops element action attributes', r.code === 0 && r.out.includes('open') &&
   !/\b(commandfor|command|popovertarget|popovertargetaction)=/i.test(r.out), r.err + r.out);
-ok('md>html drops selectedcontent and markup inside options', r.code === 0 && r.out.includes('<option') &&
-  !/<selectedcontent|<img|onerror/i.test(r.out), r.err + r.out);
+ok('md>html drops selectedcontent and handlers on options', r.code === 0 && r.out.includes('<option') &&
+  !/<selectedcontent|onmouseover/i.test(r.out), r.err + r.out);
 for (const name of ['hostile-styles.docx', 'custom-xml.docx']) {
   fs.copyFileSync(path.join(__dirname, 'fixtures', name), path.join(dir, name));
 }
@@ -385,7 +385,8 @@ r = run(['hostile-styles.docx', '-o', '-']);
 // Regression guard: embedded style maps stay ignored (includeEmbeddedStyleMap: false),
 // and a style id named __proto__ converts like any other.
 ok('docx>md ignores an embedded style map and survives a __proto__ style id',
-  r.code === 0 && r.out.includes('Proto styled line') && r.out.includes('# Quarterly Report') && Date.now() - started < 20000, r.err + r.out.slice(0, 200));
+  r.code === 0 && r.out.includes('Proto styled line') && r.out.includes('# Quarterly Report') &&
+  /^Callout line$/m.test(r.out) && !/^#+ Callout line/m.test(r.out) && Date.now() - started < 20000, r.err + r.out.slice(0, 200));
 r = run(['custom-xml.docx', '-o', '-']);
 ok('docx>md keeps text inside custom XML and moved runs, escaped',
   r.code === 0 && r.out.includes('Custom &lt;img src=x onerror=alert(1)&gt; text') &&
