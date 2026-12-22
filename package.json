@@ -1,6 +1,6 @@
 {
   "name": "iluvmd-cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Convert PDF, Word, HTML and text to Markdown, and Markdown to Word, PDF and HTML, from the command line. Runs on your machine: no uploads, no network calls.",
   "license": "MIT",
   "homepage": "https://iluvmd.com/cli",
@@ -31,9 +31,9 @@
     "sync": "node scripts/sync-from-site.js"
   },
   "dependencies": {
-    "dompurify": "3.2.7",
+    "dompurify": "3.5.1",
     "jsdom": "30.1.3",
-    "mammoth": "1.11.0"
+    "mammoth": "1.13.1"
   },
   "keywords": [
     "markdown",
@@ -57,5 +57,8 @@
   ],
   "bugs": {
     "url": "https://github.com/RBJGlobal/iluvmd-cli/issues"
+  },
+  "overrides": {
+    "argparse": "3.0.4"
   }
 }

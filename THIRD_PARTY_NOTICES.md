@@ -37,8 +37,8 @@ npm installs these as dependencies, each with its own license file:
 | Library | Version | License |
 |---|---|---|
 | jsdom | 30.1.3 | MIT |
-| DOMPurify | 3.2.7 | MPL-2.0 or Apache-2.0 |
-| mammoth | 1.11.0 | BSD-2-Clause |
+| DOMPurify | 3.5.1 | MPL-2.0 or Apache-2.0 |
+| mammoth | 1.13.1 | BSD-2-Clause |
 
 ## MIT License
 
