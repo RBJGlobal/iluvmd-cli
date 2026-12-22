@@ -31,7 +31,7 @@
     "sync": "node scripts/sync-from-site.js"
   },
   "dependencies": {
-    "dompurify": "3.5.2",
+    "dompurify": "3.5.1",
     "jsdom": "30.1.3",
     "mammoth": "1.13.1"
   },
