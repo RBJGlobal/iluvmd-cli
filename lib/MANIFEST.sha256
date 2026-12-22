@@ -2,7 +2,7 @@ d960090a416f4310617f435fbc0a4a9d0913a631595a5bd353edf15a56a750c2  lib/site/text-
 11cc149d3512c41aed4114ef4ad05201a3ce69f8e211d71fc6289ffcf68c193d  lib/site/markdown-block-tokenizer.js
 452d66f76d6f591a3d0a425aa6b4e78901e3e3108e76fb2ec5947685d45da065  lib/site/md-to-docx-parser.js
 86f252c3d618c877efa0de913c19614961fe1cd2ed7d0c75ff5bc2673482b6c8  lib/site/md-to-text-parser.js
-6ace915dd0a73130952bc5105bc48ccf8ec08ab1e562e3de2e6bc8285d0517c3  lib/site/markdown-parser.js
+ed39752aa8be78f54330a3ef758b98f470fef0c491dc652c1dd8599af88862c0  lib/site/markdown-parser.js
 95de06854987e91511de7c0372f8cfc8845fad4cfa519fb5e40fc54909ca83b9  lib/site/html-to-md-parser.js
 da6a956f1ac9c35dd7b178625d2dd3e0aec0cae1535a323d1c8fc9b94c6481d6  lib/site/docx-to-md-parser.js
 624c6dfe18e1ee7cca4dad7a7624d9b836f609fd56d4f74c59228ee3338fecd9  lib/site/md-to-pdf-parser.js

@@ -367,6 +367,22 @@ if (sepOk) {
   ok('messages hold no line separator characters', !r.err.includes(cp(0x2028)), r.err);
 }
 
+// --- hostile input: sanitizer and Word reader ------------------------------
+file('actions.md', '<button commandfor="d" command="show-modal" popovertarget="p" popovertargetaction="show">open</button>\n\n' +
+  '<select><button><selectedcontent></selectedcontent></button><option>a</option></select>\n');
+r = run(['actions.md', '--to', 'html', '-o', '-']);
+ok('md>html drops element action attributes', r.code === 0 && r.out.includes('open') &&
+  !/\b(commandfor|command|popovertarget|popovertargetaction)=/i.test(r.out), r.err + r.out);
+for (const name of ['hostile-styles.docx', 'custom-xml.docx']) {
+  fs.copyFileSync(path.join(__dirname, 'fixtures', name), path.join(dir, name));
+}
+let started = Date.now();
+r = run(['hostile-styles.docx', '-o', '-']);
+ok('docx>md survives a __proto__ style id and a hostile embedded style map',
+  r.code === 0 && r.out.includes('Proto styled line') && r.out.includes('# Quarterly Report') && Date.now() - started < 20000, r.err + r.out.slice(0, 200));
+r = run(['custom-xml.docx', '-o', '-']);
+ok('docx>md keeps text inside custom XML and moved runs, escaped',
+  r.code === 0 && r.out.includes('Custom ') && r.out.includes('Moved ') && !/<img/i.test(r.out), r.err + r.out.slice(0, 300));
 
 fs.rmSync(dir, { recursive: true, force: true });
 console.log(pass + ' passed, ' + fail + ' failed');
